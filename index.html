@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Xushro‘y uchun ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#3a0614;--rose:#c2185b;--blush:#f8bbd0;--gold:#e8c26a;--ink:#4a1a24;--paper:#fbf1e4}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#7a0f2e 0%,#3a0614 55%,#1c0209 100%);color:#fff;font-family:'Cormorant Garamond',Georgia,serif}
+canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.scene{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;z-index:2;opacity:0;visibility:hidden;transition:opacity 1.2s ease,visibility 1.2s,transform 1.2s;transform:scale(1.06)}
+.scene.on{opacity:1;visibility:visible;transform:none}
+.name{font-family:'Great Vibes',cursive;font-size:clamp(3.2rem,13vw,6.5rem);color:var(--gold);text-shadow:0 0 30px rgba(232,194,106,.5);line-height:1.1}
+.lead{font-size:clamp(1.25rem,4.5vw,1.8rem);max-width:30ch;line-height:1.5;margin:14px 0 28px;font-style:italic}
+.btn{font:600 1.25rem 'Cormorant Garamond',serif;color:#3a0614;background:linear-gradient(135deg,#f6dc8e,#e8c26a);border:0;border-radius:99px;padding:15px 34px;min-height:52px;cursor:pointer;box-shadow:0 0 28px rgba(232,194,106,.55);transition:transform .2s}
+.btn:hover{transform:scale(1.06)}.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.heart{position:relative;display:inline-block;font-size:clamp(5rem,22vw,9rem);line-height:1;color:#ff2e63;text-shadow:0 0 18px #ff2e63,0 0 50px #c2185b,0 -6px 14px #ff9aae;animation:beat 1.6s ease-in-out infinite}
+.heart:before,.heart:after{content:"";position:absolute;left:50%;top:52%;width:1.1em;height:1.1em;margin:-.55em 0 0 -.55em;border-radius:50%;pointer-events:none}
+.heart:before{background:radial-gradient(circle,rgba(255,46,99,.55),transparent 65%);z-index:-1;animation:halo 1.6s ease-in-out infinite}
+.heart:after{border:2px solid rgba(255,154,174,.7);z-index:-1;animation:ring 1.6s ease-out infinite}
+@keyframes halo{0%,100%{transform:scale(1.2);opacity:.6}20%{transform:scale(1.9);opacity:1}}
+@keyframes ring{0%{transform:scale(.7);opacity:.9}100%{transform:scale(2.4);opacity:0}}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+/* gift */
+.stage{perspective:900px;width:200px;height:230px;position:relative;cursor:pointer;margin:20px 0;background:none;border:0}
+.box{position:absolute;left:25px;bottom:0;width:150px;height:110px;background:linear-gradient(#a3153f,#6b0a28);border-radius:4px;box-shadow:0 20px 40px rgba(0,0,0,.5);animation:float 3s ease-in-out infinite}
+.box:before{content:"";position:absolute;left:62px;top:0;bottom:0;width:26px;background:linear-gradient(90deg,#c9a24a,#f6dc8e,#c9a24a)}
+.lid{position:absolute;left:15px;bottom:100px;width:170px;height:38px;background:linear-gradient(#c2185b,#8a0f3f);border-radius:5px;transform-origin:left bottom;transition:transform 1s cubic-bezier(.5,-.4,.3,1.2),opacity 1s .6s;animation:float 3s ease-in-out infinite;z-index:2}
+.lid:before{content:"";position:absolute;left:72px;top:0;bottom:0;width:26px;background:linear-gradient(90deg,#c9a24a,#f6dc8e,#c9a24a)}
+.lid:after{content:"❤";position:absolute;left:73px;top:-34px;font-size:2.2rem;color:var(--gold)}
+.stage.open .lid{transform:rotate(-115deg) translateY(-20px);opacity:0}
+.env{position:absolute;left:45px;bottom:30px;width:110px;height:74px;background:linear-gradient(135deg,#fff4e6,#f3d9bd);border-radius:4px;display:grid;place-items:center;font-size:2rem;transition:transform 1.2s .5s cubic-bezier(.3,1.3,.4,1);z-index:1;animation:float 3s ease-in-out infinite}
+.stage.open .env{transform:translateY(-130px) scale(1.25);z-index:3}
+@keyframes float{50%{margin-bottom:8px}}
+.hint{opacity:.85;font-style:italic;font-size:1.2rem}
+/* letter */
+#s3{justify-content:flex-start;padding:0}
+.paper{width:min(680px,94vw);height:100%;overflow-y:auto;margin:0 auto;padding:36px 26px 40px;color:var(--ink);text-align:left;background:repeating-linear-gradient(#0000 0 2px,#0000 2px),radial-gradient(circle at 20% 10%,#fffaf0,#f3e2c8);box-shadow:0 0 60px rgba(0,0,0,.6);font-size:clamp(1.3rem,4.6vw,1.55rem);line-height:1.65;-webkit-overflow-scrolling:touch}
+.paper p{margin-bottom:1em;opacity:0;transform:translateY(8px);transition:opacity 1.4s,transform 1.4s}
+.paper p.show{opacity:1;transform:none}
+.paper .sig{font-family:'Great Vibes',cursive;font-size:1.9em;line-height:1.3;color:#9b1236}
+#next{margin:18px auto 0;display:none}
+/* music */
+#mus{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;z-index:9;display:flex;gap:8px;align-items:center;background:rgba(0,0,0,.35);border-radius:99px;padding:6px 8px;backdrop-filter:blur(6px)}
+#mus button{background:none;border:0;color:#fff;font-size:1.4rem;width:44px;height:44px;cursor:pointer}
+#mus input{width:80px;accent-color:var(--gold)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div id="mus"><button id="mt" aria-label="Musiqani yoqish yoki o‘chirish">🔇</button><input id="vol" type="range" min="0" max="1" step=".05" value=".5" aria-label="Ovoz balandligi"></div>
+
+<section class="scene on" id="s1">
+  <div class="heart">❤</div>
+  <h1 class="name">Xushro‘y</h1>
+  <p class="lead">Xushro‘y, bu oddiy sahifa emas...<br>Bu siz uchun yuragimdan tayyorlangan kichik bir mo‘jiza. ❤️</p>
+  <button class="btn" data-go="s2">Syurprizni ochish ❤️</button>
+</section>
+
+<section class="scene" id="s2">
+  <p class="hint" id="h2">Sovg‘ani ochish uchun qutiga bosing</p>
+  <button class="stage" id="gift" aria-label="Sovg‘a qutisini ochish"><div class="env" id="envl">💌</div><div class="box"></div><div class="lid"></div></button>
+</section>
+
+<section class="scene" id="s3">
+  <div class="paper" id="paper">
+    <p>Xushro‘y...</p>
+    <p>Bilasanmi, ba'zan inson hayotida shunday bir inson paydo bo‘ladiki, u bilan oddiy suhbat ham kunning eng go‘zal lahzasiga aylanadi. Sen men uchun aynan shunday insonsan.</p>
+    <p>Seni qanchalik sevishimni so‘zlar bilan ifodalash oson emas. Chunki qalbimdagi hislarim oddiy so‘zlardan ancha kattaroq. Sen kulganingda dunyom yorishadi, ovozingni eshitganimda ko‘nglim xotirjam bo‘ladi. Hatto sen haqingda o‘ylashning o‘zi ham yuzimga tabassum olib keladi.</p>
+    <p>Men seni faqat go‘zal kunlaringda emas, har qanday holatingda qadrlashni, tushunishni va qo‘llab-quvvatlashni istayman. Sening quvonchingga sababchi bo‘lish, xafa bo‘lganingda esa yoningda turish men uchun juda qadrli.</p>
+    <p>Xushro‘y, balki men har doim ham hislarimni mukammal ifodalay olmasman. Balki ba'zan aytmoqchi bo‘lgan gaplarimni aytolmay qolarman. Lekin bir narsani bilishingni istayman: sen mening qalbimda alohida o‘ringa egasan.</p>
+    <p>Men sen bilan yana ko‘plab go‘zal xotiralar yaratishni, birgalikda kulishni, orzular sari intilishni va hayotning eng chiroyli lahzalarini baham ko‘rishni xohlayman.</p>
+    <p>Seni kechagidan ko‘proq, ertangidan esa kamroq sevaman. ❤️</p>
+    <p>Shunchaki borliging uchun rahmat, Xushro‘y.</p>
+    <p class="sig">Mehr bilan, seni chin dildan sevuvchi insondan. ❤️</p>
+    <button class="btn" id="next" data-go="s4">Davomi ❤️</button>
+  </div>
+</section>
+
+<section class="scene" id="s4">
+  <div class="heart" style="font-size:clamp(8rem,38vw,16rem)">❤</div>
+  <h2 class="name">Xushro‘y</h2>
+  <p class="lead" style="max-width:26ch">Xushro‘y, sen mening hayotimdagi eng go‘zal tuyg‘ulardan birisan. ❤️<br><br><b style="font-weight:600;color:var(--blush)">Seni juda qattiq sevaman!</b></p>
+</section>
+
+<script>
+(function(){
+var RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var $=function(s){return document.querySelector(s)};
+var cv=$('#fx'),cx=cv.getContext('2d'),W,H,P=[],mode=1,boost=0;
+function size(){var d=Math.min(devicePixelRatio||1,2);W=cv.width=innerWidth*d;H=cv.height=innerHeight*d;cx.setTransform(d,0,0,d,0,0);W/=d;H/=d}
+addEventListener('resize',size);size();
+function mk(t,x,y,burst){
+  var a=Math.random()*6.28,s=burst?2+Math.random()*5:0;
+  return{t:t,x:x==null?Math.random()*W:x,y:y==null?(t==='s'?Math.random()*H:t==='p'?-20:H+20):y,
+    vx:burst?Math.cos(a)*s:(Math.random()-.5)*.6,vy:burst?Math.sin(a)*s-2:(t==='s'?0:t==='p'?.12+Math.random()*.25:-(.4+Math.random()*1.1)),
+    r:t==='s'?Math.random()*1.6+.4:8+Math.random()*14,rot:Math.random()*6,vr:(Math.random()-.5)*.05,
+    ph:Math.random()*6,life:burst?90:1e9,c:(t==='p'?['#d0103a','#e8304f','#9e0b2b','#ff4466']:['#ff3d6e','#f8bbd0','#e8c26a','#c2185b'])[Math.random()*4|0]}
+}
+for(var i=0;i<60;i++)P.push(mk('s'));
+function spawn(){
+  if(P.length<(mode===3?70:mode===4?140:90)){
+    var r=Math.random();P.push(mk(r<.3?'h':r<.92?'p':'s',null,mode===4&&Math.random()<.5?-20:null));
+    if(P[P.length-1].y<0&&P[P.length-1].t!=='p'){var q=P[P.length-1];q.vy=.8+Math.random()*1.2}
+  }
+}
+function burst(x,y,n){for(var i=0;i<n;i++)P.push(mk(Math.random()<.5?'h':'p',x,y,true))}
+function draw(){
+  cx.clearRect(0,0,W,H);
+  if(!RM&&Math.random()<(mode===4?.5:.18))spawn();
+  for(var i=P.length-1;i>=0;i--){var p=P[i];
+    p.ph+=.03;p.x+=p.vx+(p.t==='p'?Math.sin(p.ph)*.7:0);p.y+=p.vy;p.rot+=p.vr;p.life--;
+    if(p.life<1e9){p.vy+=.06}
+    if(p.t==='s'&&p.life>1e8){p.y=p.y;cx.globalAlpha=.4+.6*Math.abs(Math.sin(p.ph));}
+    else cx.globalAlpha=Math.min(1,p.life/30);
+    if(p.life<=0||p.y<-40&&p.vy<0||p.y>H+40&&p.vy>0){if(p.t==='s'&&p.life>1e8){p.y=Math.random()*H}else{P.splice(i,1);continue}}
+    cx.save();cx.translate(p.x,p.y);cx.rotate(p.rot);cx.fillStyle=p.c;
+    if(p.t==='s'){cx.fillStyle='#fff';cx.beginPath();cx.arc(0,0,p.r,0,6.3);cx.fill()}
+    else if(p.t==='p'){var q=p.r*.9;cx.shadowColor='rgba(255,60,90,.6)';cx.shadowBlur=8;cx.beginPath();cx.moveTo(0,-q);cx.bezierCurveTo(q*.9,-q*.5,q*.7,q*.7,0,q);cx.bezierCurveTo(-q*.7,q*.7,-q*.9,-q*.5,0,-q);cx.fill();cx.shadowBlur=0}
+    else{var s=p.r/16;cx.scale(s,s);cx.beginPath();cx.moveTo(0,6);cx.bezierCurveTo(-18,-6,-8,-20,0,-9);cx.bezierCurveTo(8,-20,18,-6,0,6);cx.fill()}
+    cx.restore();
+  }
+  cx.globalAlpha=1;requestAnimationFrame(draw);
+}
+draw();
+
+/* music: soft synthesized instrumental (royalty-free, no file needed) */
+var ac,master,on=false,timer,step=0;
+var chords=[[220,277.2,329.6,440],[174.6,220,261.6,349.2],[196,246.9,293.7,392],[164.8,207.7,246.9,329.6]];
+function note(f,t,d,v){var o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.08);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.1)}
+function play(){var c=chords[step%4],t=ac.currentTime+.05;
+  c.forEach(function(f,i){note(f/2,t,4,.05);note(f,t+i*.5,3.2,.07);note(f*2,t+2+i*.35,2.4,.035)});step++}
+function startMusic(){
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();master=master||ac.createGain();master.gain.value=+$('#vol').value;master.connect(ac.destination);
+    if(ac.state==='suspended')ac.resume();
+    if(!on){on=true;play();timer=setInterval(play,4000);$('#mt').textContent='🔊'}}catch(e){}
+}
+function stopMusic(){on=false;clearInterval(timer);if(ac)ac.suspend();$('#mt').textContent='🔇'}
+$('#mt').onclick=function(e){e.stopPropagation();if(on)stopMusic();else{if(ac)ac.resume();startMusic()}};
+$('#vol').oninput=function(){if(master)master.gain.value=+this.value};
+$('#vol').onclick=function(e){e.stopPropagation()};
+var first=true;
+document.addEventListener('pointerdown',function(){if(first){first=false;startMusic()}},{once:false});
+
+/* scenes */
+function go(id){
+  document.querySelectorAll('.scene').forEach(function(s){s.classList.toggle('on',s.id===id)});
+  mode=+id.slice(1);
+  if(id==='s3')typeLetter();
+  if(id==='s4')burst(innerWidth/2,innerHeight/2,70);
+}
+document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){go(b.dataset.go)})});
+var gift=$('#gift'),opened=false,env=false;
+gift.addEventListener('click',function(){
+  if(!opened){opened=true;gift.classList.add('open');burst(innerWidth/2,innerHeight/2+40,60);$('#h2').textContent='Konvertga bosing 💌';return}
+  if(!env){env=true;burst(innerWidth/2,innerHeight/2,30);setTimeout(function(){go('s3')},700)}
+});
+function typeLetter(){
+  var ps=document.querySelectorAll('#paper p'),i=0;
+  (function nx(){
+    if(i>=ps.length){$('#next').style.display='block';$('#paper').scrollTo({top:1e5,behavior:RM?'auto':'smooth'});return}
+    var p=ps[i++];p.classList.add('show');
+    var pr=p.getBoundingClientRect(),pa=$('#paper').getBoundingClientRect();
+    if(pr.bottom>pa.bottom-40)$('#paper').scrollBy({top:pr.bottom-pa.bottom+90,behavior:RM?'auto':'smooth'});
+    setTimeout(nx,RM?50:Math.min(4200,1200+p.textContent.length*14));
+  })();
+}
+})();
+</script>
+</body>
+</html>
