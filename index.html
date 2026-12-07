@@ -128,16 +128,22 @@ function draw(){
 }
 draw();
 
-/* music: bg track, low volume */
-var au=$('#bgm'),on=false;
-au.volume=+$('#vol').value;
-function startMusic(){var p=au.play();if(p&&p.then)p.then(function(){on=true;$('#mt').textContent='🔊'}).catch(function(){})}
-function stopMusic(){au.pause();on=false;$('#mt').textContent='🔇'}
-$('#mt').onclick=function(e){e.stopPropagation();if(on)stopMusic();else startMusic()};
-$('#vol').oninput=function(){au.volume=+this.value};
-$('#vol').onclick=function(e){e.stopPropagation()};
-var first=true;
-document.addEventListener('pointerdown',function(){if(first){first=false;startMusic()}});
+/* music: bg track, mobile-safe */
+var au=$('#bgm'),userPaused=false;
+try{var d=au.getAttribute('src'),bin=atob(d.split(',')[1]),n=bin.length,u=new Uint8Array(n);
+ for(var k=0;k<n;k++)u[k]=bin.charCodeAt(k);
+ au.src=URL.createObjectURL(new Blob([u],{type:'audio/mpeg'}));}catch(e){}
+au.setAttribute('playsinline','');au.setAttribute('webkit-playsinline','');au.loop=true;au.volume=+$('#vol').value;
+au.addEventListener('playing',function(){$('#mt').textContent='🔊'});
+au.addEventListener('pause',function(){$('#mt').textContent='🔇'});
+function startMusic(){au.volume=+$('#vol').value;var p=au.play();if(p&&p.catch)p.catch(function(){})}
+$('#mt').addEventListener('click',function(e){e.stopPropagation();
+  if(au.paused){userPaused=false;startMusic()}else{userPaused=true;au.pause()}});
+$('#mus').addEventListener('touchend',function(e){e.stopPropagation()});
+$('#mus').addEventListener('click',function(e){e.stopPropagation()});
+$('#vol').addEventListener('input',function(){au.volume=+this.value});
+['click','touchend','keydown'].forEach(function(ev){
+  document.addEventListener(ev,function(){if(!userPaused&&au.paused)startMusic()})});
 
 /* scenes */
 function go(id){
